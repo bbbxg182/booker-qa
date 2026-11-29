@@ -1,10 +1,15 @@
+import allure
 import jsonschema
 import pytest
 
 from tests.factories import KEY_FIELDS
 from tests.schemas import BOOKING_SCHEMA, CREATE_RESPONSE_SCHEMA
 
+pytestmark = allure.feature("创建")
 
+
+@allure.story("创建后跨接口一致性")
+@allure.severity(allure.severity_level.BLOCKER)
 @pytest.mark.smoke
 def test_create_then_read_back_consistent(api, booking):
     """三方一致性：提交 payload / 创建响应回显 / 详情接口回查。
@@ -25,6 +30,8 @@ def test_create_then_read_back_consistent(api, booking):
         )
 
 
+@allure.story("创建响应结构契约")
+@allure.severity(allure.severity_level.NORMAL)
 def test_create_response_schema(api, booking):
     """创建响应结构契约：bookingid 为整数、booking 嵌套对象字段齐全。"""
     envelope = {"bookingid": booking["id"], "booking": booking["echo"]}

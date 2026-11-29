@@ -1,13 +1,20 @@
+import allure
 import pytest
 
 from tests.factories import KEY_FIELDS, make_payload
 
+pytestmark = allure.feature("更新")
 
+
+@allure.story("无鉴权 PUT 被拒绝")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_put_without_auth_is_rejected(api, booking):
     r = api.put(f"/booking/{booking['id']}", json=make_payload())
     assert r.status_code in (401, 403), f"无鉴权 PUT 未被拒绝: {r.status_code}"
 
 
+@allure.story("PUT 全量替换生效")
+@allure.severity(allure.severity_level.BLOCKER)
 def test_put_updates_all_fields(api, booking, auth_headers):
     """PUT 全量替换。逐字段断言，不用整字典相等。
 
@@ -24,6 +31,8 @@ def test_put_updates_all_fields(api, booking, auth_headers):
         )
 
 
+@allure.story("PATCH 局部更新不影响其他字段")
+@allure.severity(allure.severity_level.NORMAL)
 def test_patch_partial_update(api, booking, auth_headers):
     """PATCH 只改指定字段，其余保持原值。"""
     original = dict(booking["payload"])
