@@ -6,8 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-# peaceiris/actions-gh-pages 需要写权限才能推 gh-pages 分支。
-# 默认 GITHUB_TOKEN 在部分仓库设置下只有只读权限。
 permissions:
   contents: write
 
@@ -48,25 +46,34 @@ jobs:
       - name: 全量回归（排除冒烟，避免重复执行）
         run: pytest -m "not smoke"
 
-      # allure-report-action 只负责把 allure-results 组装成 HTML，
-      # 它不会自己 checkout gh-pages。缺了这一步，历史趋势图是空的，
-      # 首次运行时 gh-pages 目录不存在也不会报错但拿不到 history。
-      - name: 检出 gh-pages 历史
+      # 不用 simple-elf/allure-report-action：它是 docker 类型的 action，
+      # GitHub 需在 runner 上构建其镜像，构建失败会让整个 job 在第一步就中止，
+      # 所有测试步骤被 skip。改为直接下载 allure-commandline 生成报告。
+      - name: 安装 Allure 命令行
         if: always()
-        continue-on-error: true
-        uses: actions/checkout@v4
-        with:
-          ref: gh-pages
-          path: gh-pages
+        run: |
+          curl -sSL -o allure.tgz \
+            https://github.com/allure-framework/allure2/releases/download/2.32.0/allure-2.32.0.tgz
+          tar -xzf allure.tgz
+          echo "$PWD/allure-2.32.0/bin" >> "$GITHUB_PATH"
 
-      - name: 生成 Allure 报告（含历史趋势）
+      - name: 生成 Allure 报告
         if: always()
-        uses: simple-elf/allure-report-action@v1.15
+        run: |
+          if [ -d allure-results ] && [ -n "$(ls -A allure-results)" ]; then
+            allure generate allure-results -o allure-report --clean
+          else
+            echo "::warning::allure-results 为空，跳过报告生成"
+            mkdir -p allure-report
+          fi
+
+      - name: 上传报告为 artifact（即使 Pages 失败也能下载）
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          allure_results: allure-results
-          allure_report: allure-report
-          allure_history: allure-history
-          gh_pages: gh-pages
+          name: allure-report
+          path: allure-report
+          retention-days: 30
 
       - name: 发布到 gh-pages
         if: always()
@@ -74,7 +81,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: allure-history
+          publish_dir: allure-report
 
       - name: 失败时保留容器日志
         if: failure()
