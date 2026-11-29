@@ -1,0 +1,19 @@
+services:
+  booker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: booker-qa/sut:baseline
+    ports: ["3001:3001"]
+    healthcheck:
+      # 用内置 http 模块而非全局 fetch：fetch 需要 node 18+，
+      # 上游 Dockerfile 若回退到更低版本，healthcheck 会直接 ReferenceError。
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3001/ping',r=>process.exit(r.statusCode===201?0:1)).on('error',()=>process.exit(1))"
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s

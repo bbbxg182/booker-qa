@@ -1,0 +1,15 @@
+import pytest
+
+
+@pytest.mark.smoke
+def test_delete_then_get_returns_404(api, booking, auth_headers):
+    """删除后用详情接口回查确认——DELETE 的返回码本身不可信。"""
+    r = api.delete(f"/booking/{booking['id']}", headers=auth_headers)
+    assert r.status_code in (200, 201, 204), f"删除失败: {r.status_code}"
+    assert api.get(f"/booking/{booking['id']}").status_code == 404
+
+
+def test_delete_without_auth_is_rejected(api, booking):
+    r = api.delete(f"/booking/{booking['id']}")
+    assert r.status_code in (401, 403), f"无鉴权 DELETE 未被拒绝: {r.status_code}"
+    assert api.get(f"/booking/{booking['id']}").status_code == 200, "被拒绝的删除不应生效"

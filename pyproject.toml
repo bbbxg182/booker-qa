@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "booker-qa"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+# 把仓库根目录显式声明为包根，使 `from tests.factories import ...`
+# 不依赖 pytest 的 prepend 导入副作用（加 --import-mode=importlib 也不会断）。
+packages = ["tests"]

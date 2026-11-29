@@ -1,0 +1,65 @@
+name: api-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 构建被测系统（buildx 缓存，避免每次重装 npm 依赖）
+        uses: docker/setup-buildx-action@v3
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./sut
+          load: true
+          tags: booker-qa/sut:baseline
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: 启动被测系统（等 healthcheck 通过）
+        run: docker compose up -d --wait
+
+      - name: 清空历史报告
+        run: rm -rf allure-results
+
+      - name: 冒烟门禁
+        run: pytest -m smoke
+
+      - name: 全量回归（排除冒烟，避免重复执行）
+        run: pytest -m "not smoke"
+
+      - name: 生成 Allure 报告
+        if: always()
+        uses: simple-elf/allure-report-action@v1.9
+        with:
+          allure_results: allure-results
+          allure_report: allure-report
+
+      - name: 发布到 gh-pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: allure-report
+
+      - name: 失败时保留容器日志
+        if: failure()
+        run: docker compose logs --tail=200
+
+      - name: 清理
+        if: always()
+        run: docker compose down -v
