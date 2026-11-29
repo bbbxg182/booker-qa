@@ -6,3 +6,10 @@ allure-report/
 .venv/
 venv/
 mutants/.allure/
+
+# 上游源码自带的 workflow 会被 GitHub 识别并执行：
+#   sut/.github/workflows/main.yml  -> heroku-deploy，需要 HEROKU_API_KEY，必然失败
+#   sut/.github/workflows/test.yml  -> 在仓库根跑 npm i，根目录没有 package.json，必然失败
+# 两条恒红的 workflow 会淹掉真正的 api-tests 结果，故从仓库排除。
+# 本地文件保留，sut/ 内容仍与上游 commit 一致。
+sut/.github/

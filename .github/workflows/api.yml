@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# peaceiris/actions-gh-pages 需要写权限才能推 gh-pages 分支。
+# 默认 GITHUB_TOKEN 在部分仓库设置下只有只读权限。
+permissions:
+  contents: write
+
 jobs:
   api:
     runs-on: ubuntu-latest
@@ -24,7 +29,8 @@ jobs:
 
       - uses: docker/build-push-action@v6
         with:
-          context: ./sut
+          context: .
+          file: ./Dockerfile
           load: true
           tags: booker-qa/sut:baseline
           cache-from: type=gha
@@ -42,19 +48,33 @@ jobs:
       - name: 全量回归（排除冒烟，避免重复执行）
         run: pytest -m "not smoke"
 
-      - name: 生成 Allure 报告
+      # allure-report-action 只负责把 allure-results 组装成 HTML，
+      # 它不会自己 checkout gh-pages。缺了这一步，历史趋势图是空的，
+      # 首次运行时 gh-pages 目录不存在也不会报错但拿不到 history。
+      - name: 检出 gh-pages 历史
         if: always()
-        uses: simple-elf/allure-report-action@v1.9
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: 生成 Allure 报告（含历史趋势）
+        if: always()
+        uses: simple-elf/allure-report-action@v1.15
         with:
           allure_results: allure-results
           allure_report: allure-report
+          allure_history: allure-history
+          gh_pages: gh-pages
 
       - name: 发布到 gh-pages
         if: always()
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: allure-report
+          publish_branch: gh-pages
+          publish_dir: allure-history
 
       - name: 失败时保留容器日志
         if: failure()

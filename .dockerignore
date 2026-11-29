@@ -1,0 +1,5 @@
+# 构建上下文只需要 sut/。其余全部排除，避免把 .git、报告产物
+# 和 Python 缓存打进 context（每次构建都要传输一遍）。
+*
+!sut/
+!Dockerfile
