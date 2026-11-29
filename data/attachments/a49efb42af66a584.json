@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "path": "/booking",
+  "payload": {
+    "firstname": "QA",
+    "lastname": "Autoff83a746",
+    "totalprice": "abc",
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-11-30",
+      "checkout": "2026-12-02"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "body": {
+    "bookingid": 18,
+    "booking": {
+      "firstname": "QA",
+      "lastname": "Autoae3d5aba",
+      "totalprice": -1,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2026-11-30",
+        "checkout": "2026-12-02"
+      },
+      "additionalneeds": "Breakfast"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+缺少必填字段 lastname，期望 400 参数错误。实际 500 Internal Server Error——客户端输入错误被上报成服务端故障，生产环境会让 5xx 告警失真。

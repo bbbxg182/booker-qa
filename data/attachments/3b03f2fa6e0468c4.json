@@ -1,0 +1,15 @@
+{
+  "method": "PATCH",
+  "path": "/booking/99999999",
+  "payload": {
+    "firstname": "QA",
+    "lastname": "Autod0d2a8d3",
+    "totalprice": 120,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-11-30",
+      "checkout": "2026-12-02"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}

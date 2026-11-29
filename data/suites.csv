@@ -1,40 +1,40 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","0","test_valid_credentials_return_token","tests","Sun Nov 29 07:29:29 UTC 2026","passed","Sun Nov 29 07:29:29 UTC 2026","","test_auth","",""
-"删除后用详情接口回查确认——DELETE 的返回码本身不可信。","2","test_delete_then_get_returns_404","tests","Sun Nov 29 07:29:29 UTC 2026","passed","Sun Nov 29 07:29:29 UTC 2026","","test_delete","",""
-"","1","test_def004_string_totalprice_should_be_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
+"","2","test_def007_bad_credentials_should_return_401","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","0","test_valid_credentials_return_token","tests","Sun Nov 29 07:36:31 UTC 2026","passed","Sun Nov 29 07:36:31 UTC 2026","","test_auth","",""
+"","1","test_put_without_auth_is_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_update","",""
+"","1","test_def008_missing_resource_should_be_404[DELETE]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","1","test_def008_missing_resource_should_be_404[PATCH]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"删除后用详情接口回查确认——DELETE 的返回码本身不可信。","3","test_delete_then_get_returns_404","tests","Sun Nov 29 07:36:31 UTC 2026","passed","Sun Nov 29 07:36:31 UTC 2026","","test_delete","",""
+"","1","test_unknown_route_returns_404","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_health","",""
+"PUT 全量替换。逐字段断言，不用整字典相等。
+
+    整字典相等会因 additionalneeds 缺省为 null、服务端补默认字段而假红。
+    ","2","test_put_updates_all_fields","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_update","",""
+"","2","test_def002_malformed_date_should_be_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","1","test_def008_missing_resource_should_be_404[PUT]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","2","test_def006_missing_required_field_should_be_400[bookingdates]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","2","test_def006_missing_required_field_should_be_400[lastname]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","2","test_def006_missing_required_field_should_be_400[totalprice]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
 "三方一致性：提交 payload / 创建响应回显 / 详情接口回查。
 
     逐字段比较而非整字典相等——整字典相等会在服务端补默认字段、
     trim 空白、additionalneeds 缺省为 null 时假红。
-    ","4","test_create_then_read_back_consistent","tests","Sun Nov 29 07:29:29 UTC 2026","passed","Sun Nov 29 07:29:29 UTC 2026","","test_create","",""
-"","1","test_delete_without_auth_is_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_delete","",""
-"","1","test_def003_negative_totalprice_should_be_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","2","test_def006_missing_required_field_should_be_400[lastname]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"创建响应结构契约：bookingid 为整数、booking 嵌套对象字段齐全。","2","test_create_response_schema","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_create","",""
-"","1","test_def006_missing_required_field_should_be_400[depositpaid]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"token 不只是拿到了字符串，得能真正通过鉴权。","3","test_token_grants_write_access","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_auth","",""
-"","1","test_def008_missing_resource_should_be_404[PUT]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","1","test_def001_checkin_after_checkout_should_be_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"PUT 全量替换。逐字段断言，不用整字典相等。
-
-    整字典相等会因 additionalneeds 缺省为 null、服务端补默认字段而假红。
-    ","2","test_put_updates_all_fields","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_update","",""
-"","1","test_def005_overlong_firstname_should_be_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","0","test_get_missing_id_returns_404","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_read","",""
-"","1","test_def008_missing_resource_should_be_404[PATCH]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","1","test_put_without_auth_is_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_update","",""
-"","3","test_get_detail_matches_payload","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_read","",""
-"全量列表至少包含自己刚建的那条（证明写入对列表可见）。","1","test_list_all_is_non_empty","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_read","",""
-"PATCH 只改指定字段，其余保持原值。","2","test_patch_partial_update","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_update","",""
-"","1","test_def008_missing_resource_should_be_404[DELETE]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","1","test_def007_bad_credentials_should_return_401","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","1","test_def006_missing_required_field_should_be_400[totalprice]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"","2","test_def002_malformed_date_should_be_rejected","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
+    ","4","test_create_then_read_back_consistent","tests","Sun Nov 29 07:36:31 UTC 2026","passed","Sun Nov 29 07:36:31 UTC 2026","","test_create","",""
+"","2","test_def003_negative_totalprice_should_be_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","2","test_def006_missing_required_field_should_be_400[depositpaid]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","2","test_delete_without_auth_is_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_delete","",""
+"","1","test_get_missing_id_returns_404","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_read","",""
+"","2","test_def004_string_totalprice_should_be_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
 "用唯一 lastname 做隔离：过滤结果必须精确等于自己这条。
 
     断言用 == 而不是 in —— in 无法发现""过滤参数被忽略、返回全库""的情况。
-    ","2","test_list_filter_returns_only_own_record","tests","Sun Nov 29 07:29:29 UTC 2026","passed","Sun Nov 29 07:29:29 UTC 2026","","test_read","",""
-"","1","test_unknown_route_returns_404","tests","Sun Nov 29 07:29:30 UTC 2026","passed","Sun Nov 29 07:29:30 UTC 2026","","test_health","",""
-"","2","test_def006_missing_required_field_should_be_400[firstname]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
-"健康检查。restful-booker 的 /ping 正常返回 201（不是 200）。","1","test_ping_returns_created","tests","Sun Nov 29 07:29:29 UTC 2026","passed","Sun Nov 29 07:29:29 UTC 2026","","test_health","",""
-"","1","test_def006_missing_required_field_should_be_400[bookingdates]","tests","Sun Nov 29 07:29:30 UTC 2026","skipped","Sun Nov 29 07:29:30 UTC 2026","","test_defects","",""
+    ","3","test_list_filter_returns_only_own_record","tests","Sun Nov 29 07:36:31 UTC 2026","passed","Sun Nov 29 07:36:31 UTC 2026","","test_read","",""
+"","2","test_def001_checkin_after_checkout_should_be_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"","2","test_def005_overlong_firstname_should_be_rejected","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"PATCH 只改指定字段，其余保持原值。","2","test_patch_partial_update","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_update","",""
+"","2","test_def006_missing_required_field_should_be_400[firstname]","tests","Sun Nov 29 07:36:32 UTC 2026","skipped","Sun Nov 29 07:36:32 UTC 2026","","test_defects","",""
+"全量列表至少包含自己刚建的那条（证明写入对列表可见）。","1","test_list_all_is_non_empty","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_read","",""
+"","3","test_get_detail_matches_payload","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_read","",""
+"创建响应结构契约：bookingid 为整数、booking 嵌套对象字段齐全。","2","test_create_response_schema","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_create","",""
+"token 不只是拿到了字符串，得能真正通过鉴权。","3","test_token_grants_write_access","tests","Sun Nov 29 07:36:32 UTC 2026","passed","Sun Nov 29 07:36:32 UTC 2026","","test_auth","",""
+"健康检查。restful-booker 的 /ping 正常返回 201（不是 200）。","1","test_ping_returns_created","tests","Sun Nov 29 07:36:31 UTC 2026","passed","Sun Nov 29 07:36:31 UTC 2026","","test_health","",""

@@ -1,0 +1,1 @@
+错误密码期望 401 Unauthorized。实际 200 + {reason: Bad credentials}——调用方若只判断 HTTP 状态码，会把失败当成功。

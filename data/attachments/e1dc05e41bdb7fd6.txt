@@ -1,0 +1,1 @@
+totalprice='abc' 类型错误，期望 400。实际 200，且被静默转成 null——调用方拿到 null 做算术会得到 NaN。

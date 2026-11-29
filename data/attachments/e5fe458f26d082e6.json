@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/auth",
+  "payload": {
+    "username": "admin",
+    "password": "wrong"
+  }
+}

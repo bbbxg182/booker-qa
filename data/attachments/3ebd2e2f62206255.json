@@ -1,0 +1,5 @@
+{
+  "method": "DELETE",
+  "path": "/booking/99999999",
+  "payload": null
+}

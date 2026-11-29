@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/booking",
+  "payload": {
+    "firstname": "QA",
+    "lastname": "Auto782783b6",
+    "totalprice": 120,
+    "depositpaid": true,
+    "additionalneeds": "Breakfast"
+  }
+}
